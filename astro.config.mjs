@@ -6,6 +6,11 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   site: 'https://hassan.umari.dev',
   integrations: [mdx()],
+  redirects: {
+    '/documents': '/documents.pdf',
+    '/education': '/education.pdf',
+    '/experience': '/experience.pdf',
+  },
   markdown: {
     shikiConfig: {
       theme: 'github-light',
