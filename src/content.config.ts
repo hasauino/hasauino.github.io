@@ -39,7 +39,7 @@ const workshops = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    // When the workshop was given, as shown on the card (e.g. "2019 – 2020").
+    // When and where it was given, as shown on the card.
     date: z.string(),
     // Sort key — higher shows first.
     order: z.number().default(0),
