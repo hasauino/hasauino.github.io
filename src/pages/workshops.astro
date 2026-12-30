@@ -24,7 +24,18 @@ const workshops = (await getCollection('workshops')).sort(
           tags={w.data.tags}
           image={w.data.image}
           meta={w.data.date}
-        />
+        >
+          {w.data.origin && (
+            <div class="origin">
+              <p>{w.data.origin}</p>
+              <p class="origin-links">
+                <a href={w.data.site}>Workshop site</a>
+                {w.data.original && <a href={w.data.original}>Original material</a>}
+                {w.data.github && <a href={w.data.github}>GitHub</a>}
+              </p>
+            </div>
+          )}
+        </Card>
       ))
     }
   </ul>
@@ -40,5 +51,20 @@ const workshops = (await getCollection('workshops')).sort(
     margin: 2rem 0 0;
     display: grid;
     gap: 1.25rem;
+  }
+  .origin {
+    padding: 0.85rem 1.1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  .origin p {
+    margin: 0;
+  }
+  .origin .origin-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.4rem;
+    font-weight: 500;
   }
 </style>

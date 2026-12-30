@@ -39,7 +39,7 @@ const workshops = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    // When and where it was given, as shown on the card.
+    // When it was given, as shown on the card.
     date: z.string(),
     // Sort key — higher shows first.
     order: z.number().default(0),
@@ -48,6 +48,11 @@ const workshops = defineCollection({
     image: z.string().optional(),
     // Workshop website the card links to.
     site: z.string().url(),
+    // Where the workshop was given, shown under the card with the links below.
+    origin: z.string().optional(),
+    // The material as originally published.
+    original: z.string().url().optional(),
+    github: z.string().url().optional(),
   }),
 });
 
