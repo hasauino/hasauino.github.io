@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+import { getCollection } from 'astro:content';
+
+const workshops = (await getCollection('workshops')).sort(
+  (a, b) => b.data.order - a.data.order
+);
+---
+
+<Layout title="Workshops — Hassan Umari" description="Workshops given by Hassan Umari, with slides, exercises, and code.">
+  <h1>Workshops</h1>
+  <p class="muted intro-line">
+    Workshops I've given, with the slides, exercises, and code.
+  </p>
+
+  <ul class="workshop-list">
+    {
+      workshops.map((w) => (
+        <Card
+          href={w.data.site}
+          title={w.data.title}
+          description={w.data.description}
+          tags={w.data.tags}
+          image={w.data.image}
+          meta={w.data.date}
+        />
+      ))
+    }
+  </ul>
+</Layout>
+
+<style>
+  .intro-line {
+    margin-top: -0.25rem;
+  }
+  .workshop-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+</style>

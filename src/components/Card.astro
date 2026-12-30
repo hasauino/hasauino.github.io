@@ -1,0 +1,129 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  tags: string[];
+  image?: string;
+  // Render the thumbnail on a transparent background (for logos/icons).
+  transparentThumb?: boolean;
+  wip?: boolean;
+  // Small line under the title, e.g. a date.
+  meta?: string;
+}
+
+const { href, title, description, tags, image, transparentThumb = false, wip = false, meta } =
+  Astro.props;
+---
+
+<li class="card" data-tags={tags.join('|')}>
+  <a href={href} class="card-link">
+    {image && (
+      <div class:list={['thumb', { 'thumb-transparent': transparentThumb }]}>
+        <img src={image} alt={title} loading="lazy" />
+      </div>
+    )}
+    <div class="card-body">
+      <h3 class="card-title">
+        {title}
+        {wip && <span class="wip">WIP</span>}
+      </h3>
+      {meta && <p class="card-meta">{meta}</p>}
+      <p class="card-desc">{description}</p>
+      <div class="tag-row">
+        {tags.slice(0, 5).map((t) => <span class="tag">{t}</span>)}
+      </div>
+    </div>
+  </a>
+</li>
+
+<style>
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+    transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card:hover {
+    border-color: var(--text-muted);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.18);
+  }
+  .card-link {
+    display: flex;
+    gap: 1.1rem;
+    color: var(--text);
+    align-items: stretch;
+  }
+  .card-link:hover {
+    text-decoration: none;
+  }
+  .thumb {
+    flex-shrink: 0;
+    width: 160px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .thumb-transparent {
+    background: transparent;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .thumb-transparent img {
+    object-fit: contain;
+    padding: 1rem;
+  }
+  .card-body {
+    padding: 1rem 1.1rem 1rem 0;
+    min-width: 0;
+  }
+  .card-title {
+    margin: 0.15rem 0 0.35rem;
+    font-size: 1.15rem;
+  }
+  .card:hover .card-title {
+    color: var(--accent);
+  }
+  .card-meta {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 0 0 0.35rem;
+  }
+  .card-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin: 0 0 0.7rem;
+  }
+  .wip {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  @media (max-width: 540px) {
+    .card-link {
+      flex-direction: column;
+    }
+    .thumb {
+      width: 100%;
+      height: 170px;
+    }
+    .card-body {
+      padding: 0 1.1rem 1.1rem;
+    }
+  }
+</style>

@@ -34,4 +34,21 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const workshops = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/workshops' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    // When the workshop was given, as shown on the card (e.g. "2019 – 2020").
+    date: z.string(),
+    // Sort key — higher shows first.
+    order: z.number().default(0),
+    tags: z.array(z.string()).default([]),
+    // Card image (path under /public).
+    image: z.string().optional(),
+    // Workshop website the card links to.
+    site: z.string().url(),
+  }),
+});
+
+export const collections = { projects, workshops };
